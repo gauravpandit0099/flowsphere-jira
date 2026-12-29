@@ -6,14 +6,14 @@
     {{-- workspace hero banner --}}
     <section class="fs-hero">
         <div>
-            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#7dd3fc;">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:#fcd34d;">
                 {{ now()->format('l, M j') }} • Personal Workspace
             </div>
             <h1>Good {{ now()->hour < 12 ? 'morning' : (now()->hour < 18 ? 'afternoon' : 'evening') }}, {{ $user->name }}</h1>
-            <p>Your FlowSphere authentication layer is live and secured with MySQL, Sanctum API tokens, and audit logging.</p>
+            <p>Your account is active and ready. Manage your profile, credentials, and workspace activity below.</p>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a href="{{ route('profile.show') }}" class="fs-btn" style="background:#fff;color:#3730a3;box-shadow:0 12px 24px -10px rgba(0,0,0,0.35);">
+            <a href="{{ route('profile.show') }}" class="fs-btn" style="background:#fff;color:#0f766e;box-shadow:0 12px 24px -10px rgba(0,0,0,0.35);">
                 Edit Profile &amp; Security →
             </a>
         </div>
@@ -79,8 +79,8 @@
         <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
             <div>
                 <h2 class="fs-section-title" style="margin-bottom:4px;">Next Module Ready</h2>
-                <p style="margin:0;font-size:13px;color:#64748b;">
-                    Auth (web sessions + Sanctum REST API + password reset + profile + audit logs) is complete. Next up: <strong>Projects, Members &amp; Roles</strong>.
+                <p style="margin:0;font-size:13px;color:#657570;">
+                    Authentication is complete. Next module: <strong>Projects, Members &amp; Roles</strong>.
                 </p>
             </div>
             <span class="fs-pill">Phase 1 • Auth Done ✓</span>

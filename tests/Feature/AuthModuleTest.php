@@ -187,4 +187,38 @@ class AuthModuleTest extends TestCase
 
         Notification::assertSentTo($user, \App\Notifications\ResetPasswordNotification::class);
     }
+
+    public function test_ajax_web_login_and_register_return_json_without_redirect(): void
+    {
+        $this->postJson('/login', [
+            'email' => '',
+            'password' => '',
+        ])->assertUnprocessable()->assertJsonValidationErrors(['email', 'password']);
+
+        $this->postJson('/register', [
+            'name' => 'Maya Lin',
+            'email' => 'maya@flowsphere.test',
+            'password' => 'StrongPass123',
+            'password_confirmation' => 'StrongPass123',
+            'terms' => true,
+        ])
+            ->assertCreated()
+            ->assertJsonPath('status', true)
+            ->assertJsonPath('data.redirect', route('workspace.home'));
+
+        $this->post('/logout');
+
+        $this->postJson('/login', [
+            'email' => 'maya@flowsphere.test',
+            'password' => 'WrongPass1',
+        ])->assertUnprocessable()->assertJsonValidationErrors(['email']);
+
+        $this->postJson('/login', [
+            'email' => 'maya@flowsphere.test',
+            'password' => 'StrongPass123',
+        ])
+            ->assertOk()
+            ->assertJsonPath('status', true)
+            ->assertJsonPath('data.redirect', route('workspace.home'));
+    }
 }

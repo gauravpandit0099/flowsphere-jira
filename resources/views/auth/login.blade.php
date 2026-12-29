@@ -1,14 +1,14 @@
 @extends('layouts.auth')
 
 @section('title', 'Sign In')
-@section('showcase_heading', 'Plan clearly. Ship with momentum.')
-@section('showcase_text', 'Your modern Jira-like workspace with floating boards, smart sprints, and clean per-user security.')
+@section('showcase_heading', 'Welcome back to your team workflow.')
+@section('showcase_text', 'Pick up right where you left off — review assigned issues, move board cards, and stay on top of sprint updates.')
 
 @section('content')
     <h1 class="fs-auth-title">Welcome back</h1>
     <p class="fs-auth-sub">Sign in to your FlowSphere workspace</p>
 
-    <form method="POST" action="{{ route('login.attempt') }}" novalidate>
+    <form method="POST" action="{{ route('login.attempt') }}" data-ajax-auth data-loading-text="Signing in..." novalidate>
         @csrf
 
         <div class="fs-field">
@@ -23,9 +23,7 @@
                 required
                 class="fs-input @error('email') is-invalid @enderror"
             >
-            @error('email')
-                <span class="fs-error-text">{{ $message }}</span>
-            @enderror
+            <span class="fs-error-text" data-error-for="email">@error('email'){{ $message }}@enderror</span>
         </div>
 
         <div class="fs-field">
@@ -42,12 +40,10 @@
                 >
                 <button type="button" class="fs-eye-btn" data-toggle-password="password" aria-label="Show password">👁</button>
             </div>
-            @error('password')
-                <span class="fs-error-text">{{ $message }}</span>
-            @enderror
+            <span class="fs-error-text" data-error-for="password">@error('password'){{ $message }}@enderror</span>
         </div>
 
-        <div class="fs-row-between" style="margin-bottom:22px;">
+        <div class="fs-row-between" style="margin-bottom:20px;">
             <label class="fs-check">
                 <input type="checkbox" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
                 Remember me
@@ -55,10 +51,10 @@
             <a href="{{ route('password.request') }}" class="fs-link">Forgot password?</a>
         </div>
 
-        <button type="submit" class="fs-btn fs-btn-primary fs-btn-block">Sign in to Workspace →</button>
+        <button type="submit" class="fs-btn fs-btn-primary fs-btn-block">Sign in →</button>
     </form>
 
-    <p style="text-align:center;font-size:13px;color:#64748b;margin:22px 0 0;">
+    <p style="text-align:center;font-size:13px;color:#657570;margin:18px 0 0;">
         Don't have an account?
         <a href="{{ route('register') }}" class="fs-link">Create one</a>
     </p>

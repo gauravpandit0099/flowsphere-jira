@@ -34,9 +34,11 @@
                 <kbd>Ctrl+K</kbd>
             </button>
 
+            <button type="button" id="mobileNavBtn" class="fs-mobile-toggle" aria-label="Toggle navigation">☰</button>
+
             <div class="fs-menu-wrap">
                 <button type="button" id="userMenuBtn" class="fs-menu-btn" aria-label="Account menu">
-                    <span class="fs-avatar" style="background:{{ $authUser->avatar_color ?? '#4F46E5' }};">
+                    <span class="fs-avatar" style="background:{{ $authUser->avatar_color ?? '#0f766e' }};">
                         @if($authUser->avatar_url)
                             <img src="{{ $authUser->avatar_url }}" alt="{{ $authUser->name }}">
                         @else
@@ -47,8 +49,8 @@
 
                 <div id="userDropdown" class="fs-dropdown">
                     <div class="fs-dropdown-header">
-                        <div style="font-size:13px;font-weight:700;color:#0f172a;">{{ $authUser->name }}</div>
-                        <div style="font-size:12px;color:#64748b;word-break:break-all;">{{ $authUser->email }}</div>
+                        <div style="font-size:13px;font-weight:700;color:#111817;">{{ $authUser->name }}</div>
+                        <div style="font-size:12px;color:#657570;word-break:break-all;">{{ $authUser->email }}</div>
                     </div>
                     <a href="{{ route('workspace.home') }}" class="fs-dropdown-item">▦ &nbsp;For You</a>
                     <a href="{{ route('profile.show') }}" class="fs-dropdown-item">⚙ &nbsp;Profile &amp; Security</a>
@@ -61,28 +63,42 @@
         </div>
     </header>
 
+    {{-- mobile navigation drawer --}}
+    <nav id="mobileNavDrawer" class="fs-mobile-drawer" aria-label="Mobile navigation">
+        <a href="{{ route('workspace.home') }}" class="fs-nav-link {{ request()->routeIs('workspace.home') ? 'is-active' : '' }}">For You</a>
+        <a href="{{ route('profile.show') }}" class="fs-nav-link {{ request()->routeIs('profile.*') ? 'is-active' : '' }}">Profile &amp; Security</a>
+        <span class="fs-nav-link is-soon">Projects (next)</span>
+        <span class="fs-nav-link is-soon">Board (next)</span>
+    </nav>
+
     {{-- secondary context bar --}}
     <div class="fs-subnav">
-        <div style="display:flex;align-items:center;gap:12px;">
-            <span class="fs-pill">Module 1: Auth Complete</span>
-            <span style="color:#64748b;">Signed in as <strong style="color:#0f172a;">{{ $authUser->name }}</strong></span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span class="fs-pill">Workspace Ready</span>
+            <span style="color:#657570;">Signed in as <strong style="color:#111817;">{{ $authUser->name }}</strong></span>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
             <span class="fs-pill fs-pill-emerald">Account Active</span>
-            <span class="fs-pill fs-pill-slate">Sanctum API Ready</span>
+            <span class="fs-pill fs-pill-amber">Auth Module</span>
         </div>
     </div>
 
+    @include('components.toast')
+
     <main class="fs-container">
-        @include('components.alert')
+        @if($errors->any())
+            <div class="fs-alert fs-alert-error" role="alert">
+                <span>{{ $errors->first() }}</span>
+            </div>
+        @endif
         @yield('content')
     </main>
 
     {{-- command search modal --}}
     <div id="cmdModal" class="fs-modal-backdrop">
         <div class="fs-modal">
-            <div style="padding:14px 16px;border-bottom:1px solid #f1f5f9;display:flex;align-items:center;gap:10px;">
-                <span style="color:#94a3b8;">⌕</span>
+            <div style="padding:14px 16px;border-bottom:1px solid #eef2ef;display:flex;align-items:center;gap:10px;">
+                <span style="color:#8a9994;">⌕</span>
                 <input id="cmdInput" type="text" placeholder="Jump to workspace or profile..." style="flex:1;border:0;outline:none;font-size:14px;font-family:inherit;">
                 <button type="button" data-close-cmd class="fs-btn fs-btn-ghost fs-btn-sm">ESC</button>
             </div>
