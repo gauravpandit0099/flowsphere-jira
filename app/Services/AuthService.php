@@ -41,7 +41,7 @@ class AuthService implements AuthServiceInterface
                 'last_login_ip' => $ip,
             ]);
 
-            $this->logEvent($user->id, 'registered', $ip, $userAgent);
+            // $this->logEvent($user->id, 'registered', $ip, $userAgent);
 
             DB::commit();
 
@@ -71,13 +71,13 @@ class AuthService implements AuthServiceInterface
         $user = User::where('email', $email)->first();
 
         if (! $user || ! Hash::check($credentials['password'], $user->password)) {
-            $this->logEvent($user?->id, 'login_failed', $ip, $userAgent, ['email' => $email]);
+            // $this->logEvent($user?->id, 'login_failed', $ip, $userAgent, ['email' => $email]);
 
             return null;
         }
 
         if (! $user->isActive()) {
-            $this->logEvent($user->id, 'login_blocked_inactive', $ip, $userAgent);
+            // $this->logEvent($user->id, 'login_blocked_inactive', $ip, $userAgent);
 
             return $user;
         }
@@ -92,7 +92,7 @@ class AuthService implements AuthServiceInterface
                 'last_login_ip' => $ip,
             ])->save();
 
-            $this->logEvent($user->id, 'login_success', $ip, $userAgent);
+            // $this->logEvent($user->id, 'login_success', $ip, $userAgent);
 
             DB::commit();
 
@@ -120,13 +120,13 @@ class AuthService implements AuthServiceInterface
         $user = User::where('email', $email)->first();
 
         if (! $user || ! Hash::check($credentials['password'], $user->password)) {
-            $this->logEvent($user?->id, 'api_login_failed', $ip, $userAgent, ['email' => $email]);
+            // $this->logEvent($user?->id, 'api_login_failed', $ip, $userAgent, ['email' => $email]);
 
             return null;
         }
 
         if (! $user->isActive()) {
-            $this->logEvent($user->id, 'api_login_blocked_inactive', $ip, $userAgent);
+            // $this->logEvent($user->id, 'api_login_blocked_inactive', $ip, $userAgent);
 
             return ['user' => $user, 'token' => null];
         }
@@ -141,9 +141,9 @@ class AuthService implements AuthServiceInterface
                 'last_login_ip' => $ip,
             ])->save();
 
-            $this->logEvent($user->id, 'api_login_success', $ip, $userAgent, [
-                'device' => $deviceName,
-            ]);
+            // $this->logEvent($user->id, 'api_login_success', $ip, $userAgent, [
+            //     'device' => $deviceName,
+            // ]);
 
             DB::commit();
 
@@ -166,7 +166,7 @@ class AuthService implements AuthServiceInterface
     public function logoutWeb(?User $user, ?string $ip = null, ?string $userAgent = null): void
     {
         if ($user) {
-            $this->logEvent($user->id, 'logout', $ip, $userAgent);
+            // $this->logEvent($user->id, 'logout', $ip, $userAgent);
         }
 
         Auth::guard('web')->logout();
@@ -179,7 +179,7 @@ class AuthService implements AuthServiceInterface
 
         try {
             $user->currentAccessToken()?->delete();
-            $this->logEvent($user->id, 'api_logout', $ip, $userAgent);
+            // $this->logEvent($user->id, 'api_logout', $ip, $userAgent);
 
             DB::commit();
         } catch (Throwable $exception) {
@@ -200,9 +200,9 @@ class AuthService implements AuthServiceInterface
         $status = Password::broker()->sendResetLink(['email' => $normalized]);
 
         $user = User::where('email', $normalized)->first();
-        $this->logEvent($user?->id, 'password_reset_requested', $ip, $userAgent, [
-            'status' => $status,
-        ]);
+        // $this->logEvent($user?->id, 'password_reset_requested', $ip, $userAgent, [
+        //     'status' => $status,
+        // ]);
 
         return $status;
     }
@@ -229,7 +229,7 @@ class AuthService implements AuthServiceInterface
                     /* revoke old api tokens */
                     $user->tokens()->delete();
 
-                    $this->logEvent($user->id, 'password_reset_completed', $ip, $userAgent);
+                    // $this->logEvent($user->id, 'password_reset_completed', $ip, $userAgent);
 
                     event(new PasswordReset($user));
                 }
@@ -285,7 +285,7 @@ class AuthService implements AuthServiceInterface
 
             $user->forceFill($updates)->save();
 
-            $this->logEvent($user->id, 'profile_updated', $ip, $userAgent);
+            // $this->logEvent($user->id, 'profile_updated', $ip, $userAgent);
 
             DB::commit();
 
@@ -320,7 +320,7 @@ class AuthService implements AuthServiceInterface
         ?string $userAgent = null
     ): bool {
         if (! Hash::check($currentPassword, $user->password)) {
-            $this->logEvent($user->id, 'password_change_failed', $ip, $userAgent);
+            // $this->logEvent($user->id, 'password_change_failed', $ip, $userAgent);
 
             return false;
         }
@@ -333,7 +333,7 @@ class AuthService implements AuthServiceInterface
                 'remember_token' => Str::random(60),
             ])->save();
 
-            $this->logEvent($user->id, 'password_changed', $ip, $userAgent);
+            // $this->logEvent($user->id, 'password_changed', $ip, $userAgent);
 
             DB::commit();
 

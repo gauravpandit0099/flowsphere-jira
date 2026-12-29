@@ -57,22 +57,6 @@
                 </div>
             </div>
         </section>
-
-        {{-- recent security activity --}}
-        <section class="fs-card">
-            <h2 class="fs-section-title">Recent Security Activity</h2>
-            @forelse($recentLogs as $log)
-                <div class="fs-log-row">
-                    <div>
-                        <strong style="text-transform:capitalize;">{{ str_replace('_', ' ', $log->event_type) }}</strong>
-                        <div style="font-size:11px;color:#94a3b8;">{{ $log->ip_address ?? 'local' }}</div>
-                    </div>
-                    <span style="font-size:12px;color:#64748b;white-space:nowrap;">{{ $log->created_at?->diffForHumans() }}</span>
-                </div>
-            @empty
-                <p style="font-size:13px;color:#64748b;margin:0;">No activity recorded yet.</p>
-            @endforelse
-        </section>
     </div>
 
     <section class="fs-card fs-mt-5">

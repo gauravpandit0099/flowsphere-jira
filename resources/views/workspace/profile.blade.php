@@ -116,20 +116,4 @@
             </form>
         </section>
     </div>
-
-    {{-- security audit log --}}
-    <section class="fs-card fs-mt-5">
-        <h2 class="fs-section-title">Account Security Log</h2>
-        @forelse($recentLogs as $log)
-            <div class="fs-log-row">
-                <div>
-                    <strong style="text-transform:capitalize;">{{ str_replace('_', ' ', $log->event_type) }}</strong>
-                    <span style="color:#94a3b8;font-size:12px;margin-left:8px;">{{ $log->ip_address ?? 'local' }}</span>
-                </div>
-                <span style="font-size:12px;color:#64748b;">{{ $log->created_at?->format('M j, Y H:i') }}</span>
-            </div>
-        @empty
-            <p style="font-size:13px;color:#64748b;margin:0;">No security events yet.</p>
-        @endforelse
-    </section>
 @endsection
