@@ -143,8 +143,8 @@
         var csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
 
         var clearErrors = function () {
-            form.querySelectorAll('.fs-input').forEach(function (input) {
-                input.classList.remove('is-invalid');
+            form.querySelectorAll('.fs-input, .fs-input-group').forEach(function (el) {
+                el.classList.remove('is-invalid');
             });
             form.querySelectorAll('[data-error-for]').forEach(function (el) {
                 el.textContent = '';
@@ -175,7 +175,11 @@
                 if (!firstMessage) firstMessage = text;
 
                 var input = form.querySelector('[name="' + field + '"]');
-                if (input && input.type !== 'checkbox') input.classList.add('is-invalid');
+                if (input && input.type !== 'checkbox') {
+                    var group = input.closest('.fs-input-group');
+                    if (group) group.classList.add('is-invalid');
+                    else input.classList.add('is-invalid');
+                }
 
                 var errorEl = form.querySelector('[data-error-for="' + field + '"]');
                 if (errorEl) errorEl.textContent = text;
@@ -199,6 +203,8 @@
         form.querySelectorAll('input').forEach(function (input) {
             var clearOne = function () {
                 input.classList.remove('is-invalid');
+                var group = input.closest('.fs-input-group');
+                if (group) group.classList.remove('is-invalid');
                 var err = form.querySelector('[data-error-for="' + input.name + '"]');
                 if (err) err.textContent = '';
             };

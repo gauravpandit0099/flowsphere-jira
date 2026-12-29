@@ -6,14 +6,14 @@ namespace App\Helpers;
 class AvatarHelper
 {
     private const PALETTE = [
+        '#132836',
+        '#1B3647',
+        '#26485D',
         '#0F766E',
-        '#0D9488',
-        '#059669',
-        '#115E59',
-        '#D97706',
-        '#B45309',
-        '#BE123C',
         '#334155',
+        '#B45309',
+        '#475569',
+        '#1E3A4C',
     ];
 
     /* extract two uppercase initials */

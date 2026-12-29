@@ -17,7 +17,7 @@ class AuthModuleTest extends TestCase
     public function test_guest_is_redirected_to_login(): void
     {
         $this->get('/workspace')->assertRedirect(route('login'));
-        $this->get('/login')->assertOk()->assertSee('Welcome back');
+        $this->get('/login')->assertOk()->assertSee('Sign in to FlowSphere');
         $this->get('/register')->assertOk()->assertSee('Create your account');
     }
 

@@ -13,7 +13,7 @@
             <p>Your account is active and ready. Manage your profile, credentials, and workspace activity below.</p>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a href="{{ route('profile.show') }}" class="fs-btn" style="background:#fff;color:#0f766e;box-shadow:0 12px 24px -10px rgba(0,0,0,0.35);">
+            <a href="{{ route('profile.show') }}" class="fs-btn" style="background:#fff;color:#132836;box-shadow:0 12px 24px -10px rgba(0,0,0,0.35);">
                 Edit Profile &amp; Security →
             </a>
         </div>
