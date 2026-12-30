@@ -1710,3 +1710,272 @@ body.fs-scroll-locked { overflow: hidden; }
 }
 
 .fs-dp-clear-btn:hover { background: #fff1f2; }
+
+/* interactive drag and drop board */
+.fs-board-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.90);
+    border: 1px solid var(--fs-border);
+    border-radius: 16px;
+    box-shadow: 0 8px 22px -18px rgba(17, 33, 44, 0.16);
+}
+
+.fs-board-toolbar-left,
+.fs-board-toolbar-right {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.fs-board-toolbar-left .fs-dd { width: auto; flex: 0 0 auto; }
+.fs-board-search { width: 220px; min-height: 39px; padding: 8px 12px; font-size: 13px; }
+
+.fs-board-canvas {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    overflow-x: auto;
+    padding-bottom: 18px;
+    min-height: calc(100vh - 230px);
+}
+
+.fs-bcol {
+    flex: 1 0 264px;
+    min-width: 264px;
+    background: #eceae3;
+    border: 1px solid #dfdCD2;
+    border-radius: 16px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 236px);
+    transition: background 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.fs-bcol.is-drop-over {
+    background: #e3ecf2;
+    border-color: #7c9cb0;
+    box-shadow: 0 0 0 2px rgba(27, 54, 71, 0.18);
+}
+
+.fs-bcol.is-wip-over {
+    border-color: #d97706;
+    box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.18);
+}
+
+.fs-bcol-bar {
+    height: 4px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+}
+
+.fs-bcol-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 4px 10px;
+}
+
+.fs-bcol-title {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fs-slate-900);
+}
+
+.fs-bcol-count {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--fs-text-soft);
+    border: 1px solid #dcdae2;
+}
+
+.fs-bcol.is-wip-over .fs-bcol-count {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+}
+
+.fs-bcol-body {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-height: 82px;
+    padding: 2px 1px 4px;
+}
+
+.fs-bcol-empty {
+    min-height: 76px;
+    border: 1.5px dashed #cbc8be;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: #828e96;
+}
+
+.fs-bcard {
+    background: #ffffff;
+    border: 1px solid #e1e5ea;
+    border-radius: 13px;
+    padding: 12px 13px;
+    cursor: grab;
+    box-shadow: 0 5px 14px -10px rgba(17, 33, 44, 0.22);
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.fs-bcard:hover {
+    transform: translateY(-2px);
+    border-color: #b7c8d3;
+    box-shadow: 0 12px 22px -12px rgba(17, 33, 44, 0.26);
+}
+
+.fs-bcard:active { cursor: grabbing; }
+
+.fs-bcard.is-dragging {
+    opacity: 0.35;
+    border: 1.5px dashed #7c9cb0;
+    background: #f5f7f9;
+    box-shadow: none;
+    transform: none !important;
+    transition: none !important;
+}
+
+body.fs-is-dragging .fs-bcard {
+    transition: none !important;
+}
+
+body.fs-is-dragging .fs-bcard:hover {
+    transform: none !important;
+    box-shadow: 0 5px 14px -10px rgba(17, 33, 44, 0.22);
+    border-color: #e1e5ea;
+}
+
+/* crisp drop position indicator line */
+.fs-drop-indicator {
+    height: 3px;
+    border-radius: 999px;
+    background: #132836;
+    margin: 2px 2px;
+    position: relative;
+    pointer-events: none;
+}
+
+.fs-drop-indicator::before,
+.fs-drop-indicator::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: #132836;
+}
+
+.fs-drop-indicator::before { left: -2px; }
+.fs-drop-indicator::after { right: -2px; }
+
+.fs-bcard-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+
+.fs-bcard-key {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--fs-text-muted);
+}
+
+.fs-bcard-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--fs-text);
+    margin-bottom: 10px;
+}
+
+.fs-bcard-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.fs-bcard-kind {
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: capitalize;
+    color: var(--fs-text-muted);
+}
+
+.fs-pts-chip {
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: #eef2f5;
+    color: var(--fs-slate-900);
+}
+
+.fs-bcol-add {
+    margin-top: 8px;
+    width: 100%;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--fs-text-soft);
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: inherit;
+    padding: 8px;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.14s ease, color 0.14s ease;
+}
+
+.fs-bcol-add:hover { background: rgba(255, 255, 255, 0.72); color: var(--fs-slate-900); }
+
+.fs-col-mgr-list { display: grid; gap: 8px; }
+
+.fs-col-mgr-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 11px;
+    background: #f8f7f3;
+    border: 1px solid #e6e3db;
+}
+
+.fs-col-name-input { flex: 1; min-width: 110px; padding: 7px 10px; font-size: 12.5px; }
+.fs-col-wip-input { width: 72px; padding: 7px 8px; font-size: 12.5px; }
+
+@media (max-width: 720px) {
+    .fs-board-search { width: 100%; }
+    .fs-board-toolbar-left, .fs-board-toolbar-right { width: 100%; }
+    .fs-board-toolbar-left .fs-dd { flex: 1 1 140px; }
+    .fs-bcol { flex: 0 0 268px; width: 268px; }
+}

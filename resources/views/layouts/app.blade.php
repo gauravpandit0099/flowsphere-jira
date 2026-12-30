@@ -11,6 +11,7 @@
     @php
         $authUser = auth()->user();
         $isDashboard = request()->routeIs('workspace.home');
+        $isBoard = request()->routeIs('board.*');
     @endphp
 
     {{-- top navigation bar --}}
@@ -44,7 +45,7 @@
                     </div>
                 @endif
 
-                <span class="fs-nav-link is-soon" title="Coming in next module">Board</span>
+                <a href="{{ route('board.index') }}" class="fs-nav-link {{ $isBoard ? 'is-active' : '' }}">Board</a>
                 <span class="fs-nav-link is-soon" title="Coming in next module">Backlog</span>
                 <span class="fs-nav-link is-soon" title="Coming in next module">Timeline</span>
                 <a href="{{ route('profile.show') }}" class="fs-nav-link {{ request()->routeIs('profile.*') ? 'is-active' : '' }}">Profile</a>
@@ -113,6 +114,7 @@
     {{-- mobile navigation drawer --}}
     <nav id="mobileNavDrawer" class="fs-mobile-drawer" aria-label="Mobile navigation">
         <a href="{{ route('workspace.home') }}" class="fs-nav-link {{ $isDashboard ? 'is-active' : '' }}">Dashboard</a>
+        <a href="{{ route('board.index') }}" class="fs-nav-link {{ $isBoard ? 'is-active' : '' }}">Board</a>
         @if($isDashboard)
             <a href="#workQueueSection" class="fs-nav-link">My Work</a>
             <button type="button" class="fs-dropdown-item" data-open-modal="projectModal">+ New Project</button>
@@ -133,6 +135,9 @@
                     </select>
                 </label>
                 <span class="fs-pill fs-pill-slate">Dashboard View</span>
+            @elseif($isBoard)
+                <span class="fs-pill">Interactive Board</span>
+                <span style="color:#6c7d89;">Drag cards across columns or reorder vertically</span>
             @else
                 <span class="fs-pill">Account Settings</span>
                 <span style="color:#6c7d89;">Signed in as <strong style="color:#11212c;">{{ $authUser->name }}</strong></span>

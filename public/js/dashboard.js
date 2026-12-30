@@ -248,9 +248,14 @@
                 '<div class="fs-project-title">' + esc(p.title) + '</div>' +
                 '<div class="fs-mini-bar"><div style="width:' + p.progress + '%;background:' + esc(p.accent_color) + ';"></div></div>' +
                 '<div class="fs-row-between" style="font-size:11.5px;color:#6c7d89;">' +
-                '<span>' + p.open_items + ' open • ' + p.done_items + ' done</span><strong>' + p.progress + '%</strong></div>' +
+                '<span>' + p.open_items + ' open • ' + p.done_items + ' done</span>' +
+                '<a href="/board?project=' + p.id + '" class="fs-link" data-open-board style="font-size:11.5px;">Board →</a></div>' +
                 '</button>';
         }).join('');
+
+        strip.querySelectorAll('[data-open-board]').forEach(function (link) {
+            link.addEventListener('click', function (ev) { ev.stopPropagation(); });
+        });
 
         strip.querySelectorAll('[data-pick-project]').forEach(function (card) {
             card.addEventListener('click', function () {

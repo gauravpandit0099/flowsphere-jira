@@ -40,6 +40,12 @@ class Project extends Model
         return $this->hasMany(WorkItem::class);
     }
 
+    /* project workflow stages relation */
+    public function workflowStages(): HasMany
+    {
+        return $this->hasMany(WorkflowStage::class)->orderBy('position');
+    }
+
     /* filter projects owned by user */
     public function scopeOwnedBy($query, int $userId)
     {

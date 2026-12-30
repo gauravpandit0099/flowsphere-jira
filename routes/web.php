@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthViewController;
 use App\Http\Controllers\Auth\AuthWebController;
+use App\Http\Controllers\Web\BoardController;
 use App\Http\Controllers\Web\DashboardDataController;
 use App\Http\Controllers\Web\WorkspaceController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,16 @@ Route::middleware(['auth', 'active.account'])->group(function (): void {
     Route::post('/logout', [AuthWebController::class, 'logout'])->name('logout');
 
     Route::get('/workspace', [WorkspaceController::class, 'home'])->name('workspace.home');
+
+    /* interactive kanban and scrum board */
+    Route::get('/board', [BoardController::class, 'index'])->name('board.index');
+    Route::prefix('board/data')->name('board.data.')->middleware('force.json')->group(function (): void {
+        Route::get('/', [BoardController::class, 'data'])->name('index');
+        Route::patch('/move', [BoardController::class, 'moveCard'])->name('move');
+        Route::post('/stages', [BoardController::class, 'storeStage'])->name('stages.store');
+        Route::put('/stages/{stage}', [BoardController::class, 'updateStage'])->name('stages.update');
+        Route::delete('/stages/{stage}', [BoardController::class, 'destroyStage'])->name('stages.destroy');
+    });
 
     /* dashboard dynamic json endpoints */
     Route::prefix('workspace/data')->name('workspace.data.')->middleware('force.json')->group(function (): void {
