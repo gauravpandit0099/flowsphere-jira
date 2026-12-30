@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\AuthViewController;
 use App\Http\Controllers\Auth\AuthWebController;
+use App\Http\Controllers\Web\DashboardDataController;
 use App\Http\Controllers\Web\WorkspaceController;
 use Illuminate\Support\Facades\Route;
 
@@ -29,11 +30,27 @@ Route::middleware('guest')->group(function (): void {
     Route::post('/reset-password', [AuthWebController::class, 'resetPassword'])->name('password.update');
 });
 
-/* protected workspace and profile routes */
+/* protected workspace and dashboard routes */
 Route::middleware(['auth', 'active.account'])->group(function (): void {
     Route::post('/logout', [AuthWebController::class, 'logout'])->name('logout');
 
     Route::get('/workspace', [WorkspaceController::class, 'home'])->name('workspace.home');
+
+    /* dashboard dynamic json endpoints */
+    Route::prefix('workspace/data')->name('workspace.data.')->middleware('force.json')->group(function (): void {
+        Route::get('/snapshot', [DashboardDataController::class, 'snapshot'])->name('snapshot');
+        Route::get('/search', [DashboardDataController::class, 'search'])->name('search');
+
+        Route::post('/projects', [DashboardDataController::class, 'storeProject'])->name('projects.store');
+
+        Route::post('/work-items', [DashboardDataController::class, 'storeWorkItem'])->name('items.store');
+        Route::put('/work-items/{workItem}', [DashboardDataController::class, 'updateWorkItem'])->name('items.update');
+        Route::patch('/work-items/{workItem}/stage', [DashboardDataController::class, 'changeStage'])->name('items.stage');
+        Route::delete('/work-items/{workItem}', [DashboardDataController::class, 'destroyWorkItem'])->name('items.destroy');
+
+        Route::patch('/notifications/{notification}/read', [DashboardDataController::class, 'markNotificationRead'])->name('notifications.read');
+        Route::post('/notifications/read-all', [DashboardDataController::class, 'markAllNotificationsRead'])->name('notifications.readAll');
+    });
 
     Route::prefix('profile')->name('profile.')->group(function (): void {
         Route::get('/', [AuthViewController::class, 'showProfile'])->name('show');
