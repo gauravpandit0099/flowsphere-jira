@@ -96,6 +96,7 @@
     var setModal = function (open) {
         if (!modal) return;
         modal.classList.toggle('is-open', open);
+        document.body.classList.toggle('fs-scroll-locked', open || Boolean(document.querySelector('.fs-modal-backdrop.is-open')));
         if (open && cmdInput) setTimeout(function () { cmdInput.focus(); }, 60);
     };
 

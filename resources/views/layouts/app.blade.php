@@ -172,6 +172,7 @@
     </div>
 
     <script src="{{ asset('js/fs-select.js') }}"></script>
+    <script src="{{ asset('js/fs-date.js') }}"></script>
     <script src="{{ asset('js/flowsphere.js') }}"></script>
     @stack('scripts')
 </body>
